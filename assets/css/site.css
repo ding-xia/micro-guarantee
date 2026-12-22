@@ -62,27 +62,35 @@ button {
   aspect-ratio: 5749 / 774;
 }
 
-@media (max-width: 480px) {
-  .brand-icon {
-    width: 26px;
-    height: 26px;
-  }
-
-  .brand-word {
-    height: 20px;
+/* On a phone the project page's header keeps the icon only, so the section links have room.
+   The name is still read out from the link's label. */
+@media (max-width: 660px) {
+  .brand .brand-word {
+    display: none;
   }
 }
 
-/* Scenario table on the project page */
-.sc {
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: clip;
+#site-nav {
+  gap: 22px;
 }
 
-.sc tbody tr:last-child th,
-.sc tbody tr:last-child td {
-  border-bottom: 0;
+.nav-short {
+  display: none;
+}
+
+/* Tighter links and a shorter label on a phone, so all five fit on most screens */
+@media (max-width: 660px) {
+  #site-nav {
+    gap: 10px;
+  }
+
+  .nav-long {
+    display: none;
+  }
+
+  .nav-short {
+    display: inline;
+  }
 }
 
 /* Section links. On a narrow screen they scroll sideways; home.js shows an arrow on the

@@ -22,6 +22,22 @@
     },
   };
 
+  // Where the result goes: beside the card when the two columns sit side by side (wide
+  // screens), directly under the buttons when they are stacked (phones).
+  const intro = document.getElementById('try-intro');
+  const card = document.getElementById('try-card');
+  const link = document.getElementById('try-link');
+
+  function place() {
+    if (!intro || !card || !link) return;
+    const sideBySide = Math.abs(intro.getBoundingClientRect().top - card.getBoundingClientRect().top) < 4;
+    if (sideBySide) {
+      if (reveal.parentNode !== intro) intro.appendChild(reveal);
+    } else if (reveal.parentNode !== card) {
+      card.insertBefore(reveal, link);
+    }
+  }
+
   function choose(choice) {
     add.setAttribute('aria-pressed', choice === 'add' ? 'true' : 'false');
     pass.setAttribute('aria-pressed', choice === 'pass' ? 'true' : 'false');
@@ -29,8 +45,9 @@
     pass.style.borderColor = choice === 'pass' ? '#f1d9a4' : '#7f978d';
     verdict.textContent = copy[choice].verdict;
     aside.textContent = copy[choice].aside;
+    place();
     reveal.hidden = false;
-    // The result sits right under the buttons; bring it fully into view if it is cut off.
+    // Bring the result fully into view if it is cut off.
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     reveal.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   }
@@ -42,6 +59,7 @@
     pass.addEventListener('click', function () {
       choose('pass');
     });
+    window.addEventListener('resize', place);
   }
 
   // Nav on a narrow screen: show an arrow on whichever side has more links to swipe to.

@@ -34,6 +34,7 @@ Then open <http://localhost:8000/>. Opening `index.html` straight from disk also
   ```html
   <a href="PAPER_URL" style="min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 999px; background: #173f35; color: #fbfaf6; font-size: 15px; font-weight: 700; text-decoration: none">Paper</a>
   ```
+- **BibTeX.** In `index.html`, inside the `<pre>` in the `Cite` section. Add the DOI and pages once the proceedings are out.
 - **Social preview image.** `assets/img/og.png` (1200 × 630).
 
 ## Notes on the content

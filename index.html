@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro-Guarantee: guarantees for AI legal advice (CHI 2027)</title>
+<meta name="description" content="Micro-Guarantee is an exploratory mechanism that partly covers the loss when following AI legal advice falls short. A CHI 2027 study with 48 participants on how people read it, when they would add it, and what it would need to work.">
+<link rel="canonical" href="https://ding-xia.github.io/micro-guarantee/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="“Are You in Good Hands?” User Perspectives on the Opportunities and Challenges of Guarantees for AI Legal Advice">
+<meta property="og:description" content="Micro-Guarantee is an exploratory mechanism that partly covers the loss when following AI legal advice falls short. A CHI 2027 study with 48 participants on how people read it, when they would add it, and what it would need to work.">
+<meta property="og:url" content="https://ding-xia.github.io/micro-guarantee/">
+<meta property="og:image" content="https://ding-xia.github.io/micro-guarantee/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#173f35">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="top" style="container-type: inline-size; background: #f3f1ea; color: #1d2823; font-family: 'Figtree', 'Avenir Next', Avenir, system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<header style="position: sticky; top: 0; z-index: 5; background: #f3f1ea; border-bottom: 1px solid #dedbd2">
+<div style="max-width: 1180px; margin: 0 auto; padding: 6px 24px; box-sizing: border-box; display: flex; gap: 20px; align-items: center; justify-content: space-between">
+<a href="#top" style="flex: 0 0 auto; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #173f35; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Micro-Guarantee</a>
+<nav aria-label="Sections" style="flex: 0 1 auto; min-width: 0; display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; font-size: 15px; font-weight: 600">
+<a href="#what" style="min-height: 44px; display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none">Concept</a>
+<a href="#study" style="min-height: 44px; display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none">Study</a>
+<a href="#findings" style="min-height: 44px; display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none">Findings</a>
+<a href="try/" style="min-height: 44px; display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none">Try the task</a>
+</nav>
+</div>
+</header>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 24px 24px 0; box-sizing: border-box">
+<div id="film" data-pending>
+<noscript><img src="assets/img/teaser.webp" alt="A rental dispute in four beats. A renter moves out early and returns the keys. The landlord refuses the refund although the apartment is already relet. The renter asks an AI, which recommends requesting a full refund plus compensation and offers an optional Micro-Guarantee: price 15, payout up to 800. The renter wonders whether to count on the guarantee." width="2400" height="785" style="display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #dedbd2; background: #fbfaf6"></noscript>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7a5c22">CHI 2027 &middot; To appear</div>
+<h1 style="margin: 0; font-size: clamp(38px, 5.4cqw, 68px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; color: #173f35">&ldquo;Are You in Good Hands?&rdquo;</h1>
+<p style="margin: 0; max-width: 880px; font-size: clamp(19px, 2cqw, 25px); line-height: 1.3; font-weight: 500; text-wrap: balance">User Perspectives on the Opportunities and Challenges of Guarantees for AI Legal Advice</p>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 17px; font-weight: 600; margin-top: 6px">
+<span>Ding Xia<sup>*1</sup></span>
+<span>Ning Deng<sup>*2</sup></span>
+<span>Gaole He<sup>&dagger;3</sup></span>
+<span>Xinyue Gui<sup>1</sup></span>
+<span>Fan Gao<sup>1</sup></span>
+<span>Brian Y. Lim<sup>3</sup></span>
+<span>Wei Xue<sup>2</sup></span>
+<span>Yike Guo<sup>2</sup></span>
+<span>Takeo Igarashi<sup>1</sup></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: 15px; color: #56605a">
+<span><sup>1</sup>The University of Tokyo</span>
+<span><sup>2</sup>The Hong Kong University of Science and Technology</span>
+<span><sup>3</sup>National University of Singapore</span>
+</div>
+<div style="font-size: 14px; color: #56605a"><sup>*</sup>Equal contribution &nbsp; <sup>&dagger;</sup>Corresponding author</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px">
+<span style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px dashed #9aa39d; color: #56605a; font-size: 15px; font-weight: 600">Paper &middot; coming soon</span>
+<span style="min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px dashed #9aa39d; color: #56605a; font-size: 15px; font-weight: 600">Supplementary &middot; coming soon</span>
+</div>
+</section>
+
+<section style="background: #173f35; color: #f3f1ea">
+<div style="max-width: 1180px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c3a46d">Your turn</div>
+<h2 style="margin: 0; font-size: clamp(32px, 4cqw, 50px); line-height: 1.05; letter-spacing: -0.025em; font-weight: 800; color: #f1d9a4">Worth a try?</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; text-wrap: pretty">You are the renter. The AI tells you to demand the CNY 2,642 settlement plus CNY 1,900 in contractual damages. Alongside the advice sits this card, with the wording study participants saw.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #cfd8d2; text-wrap: pretty">It does not say the advice is right. It says what you could claim if you follow it, the landlord still does not pay, and you can show the evidence.</p>
+<div id="reveal" role="status" hidden>
+<div style="margin-top: 10px; padding: 22px 24px; border-radius: 12px; background: #0f2f27; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 700; color: #c3a46d"><span id="reveal-verdict"></span></div>
+<div style="font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; color: #f1d9a4">75 of 81</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">trials in which participants had followed the covered advice ended with the guarantee added (92.6%). In 44 of those 75, they had picked that action before seeing what the AI advised.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #cfd8d2"><span id="reveal-aside"></span></p>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #b3beb7">Hypothetical choices in a study task: no real purchase, loss, or claim.</p>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="padding: 28px; border-radius: 12px; background: #f2f7f4; color: #1d2823; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3f6a5b; line-height: 1.5">The AI service provider is willing to provide limited protection for this recommendation</div>
+<div style="font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1">Micro-guarantee</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1c6b57">When compensation can be requested</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a544e">If you request the CNY 2,642 settlement and the additional CNY 1,900 liquidated damages in writing as advised, but the landlord rejects the liquidated-damages claim in writing or it remains only partly paid after mediation, you may claim the unpaid portion of those liquidated damages. Compensation will not exceed either that unpaid portion or the maximum shown below.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1c6b57">Evidence required</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a544e">Provide the lease, the written claim for liquidated damages, and the landlord&rsquo;s response or mediation record.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 36px; align-items: flex-end; padding-top: 6px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 700; color: #4a544e">Provider coverage</div>
+<div style="font-size: 34px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #1c6b57"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0; color: #4a544e">up to </span>CNY 800</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 700; color: #4a544e">Price to add</div>
+<div style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15">CNY 15</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" id="btn-add" aria-pressed="false" style="flex: 2 1 220px; min-height: 52px; padding: 0 20px; border-radius: 10px; border: 2px solid #f1d9a4; background: #f1d9a4; color: #173f35; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Add this guarantee &middot; Pay CNY 15</button>
+<button type="button" id="btn-pass" aria-pressed="false" style="flex: 1 1 150px; min-height: 52px; padding: 0 20px; border-radius: 10px; border: 2px solid #7f978d; background: transparent; color: #f3f1ea; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Do not add it</button>
+</div>
+<a href="try/" style="min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start; font-size: 16px; font-weight: 700; color: #f1d9a4">Play a full trial from the study</a>
+</div>
+</div>
+</section>
+
+<section id="what" style="scroll-margin-top: 64px; max-width: 1180px; margin: 0 auto; padding: 88px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7a5c22">What is a Micro-Guarantee?</h2>
+<p style="margin: 0; max-width: 980px; font-size: clamp(24px, 2.9cqw, 36px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 700; color: #173f35; text-wrap: pretty">A bounded provider commitment attached to a specific piece of AI advice that defines what is protected, when a claim is eligible, and what remedy follows.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+<div style="padding: 24px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 800">Attached to one piece of advice</h3>
+<p style="margin: 0; font-size: 16px; color: #4a544e">An optional, paid add-on that names the covered action, the eligible outcome, the evidence required, a price, and a cap.</p>
+</div>
+<div style="padding: 24px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 800">Triggered by the outcome</h3>
+<p style="margin: 0; font-size: 16px; color: #4a544e">Follow the covered advice, document that it fell short, and the provider covers part of the unrecovered loss. You do not have to prove the advice was wrong.</p>
+</div>
+<div style="padding: 24px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 800">Not a certificate of accuracy</h3>
+<p style="margin: 0; font-size: 16px; color: #4a544e">It shares financial risk after you act. It does not certify the advice or assign legal responsibility for it.</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 860px; padding-top: 16px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 800">Abstract</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #3d4742; text-wrap: pretty">Commercial AI makes domain-specific advice accessible, yet users bear the consequences of acting on it. Beyond explanations for appropriate reliance, little is known about advice-level financial protection. We investigated Micro-Guarantee, an exploratory mechanism partially covering losses when following advice falls short of intended outcomes, rather than certifying accuracy. In a 2 &times; 2 between-subjects study (N = 48), participants completed four legal tasks with advice alone, Explanation, Micro-Guarantee, or both. Switching toward AI advice was numerically higher with Explanation and Micro-Guarantee, with wide confidence intervals and no significant differences in acceptance, baseline-adjusted confidence, or trust. Explanations served mainly as rationale, whereas participants valued Micro-Guarantee as post-action protection without evidence of higher accuracy, hypothetically adding it under doubt or when confident yet uncertain. Interviewees favored pay-per-case protection for manageable stakes, preferring human experts for high-stakes cases. They prioritized workable claims and practical remedies, differing over whether insurers or AI providers should offer the guarantee.</p>
+</div>
+</section>
+
+<section id="study" style="scroll-margin-top: 64px; max-width: 1180px; margin: 0 auto; padding: 56px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6cqw, 44px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; color: #173f35">The study</h2>
+<p style="margin: 0; max-width: 820px; font-size: 19px; color: #3d4742; text-wrap: pretty">48 participants, four everyday legal disputes adapted from public case records in Mainland China, and one of four kinds of AI support. Each session combined the web task with think-aloud, questionnaires, and a follow-up interview.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px">
+<div style="padding: 18px 20px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 26px; font-weight: 800; color: #173f35">C</div><div style="font-size: 16px; font-weight: 600">Advice only</div><div style="font-size: 14px; color: #56605a">12 participants</div></div>
+<div style="padding: 18px 20px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 26px; font-weight: 800; color: #173f35">E</div><div style="font-size: 16px; font-weight: 600">+ Explanation</div><div style="font-size: 14px; color: #56605a">12 participants</div></div>
+<div style="padding: 18px 20px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 26px; font-weight: 800; color: #7a5c22">G</div><div style="font-size: 16px; font-weight: 600">+ Micro-Guarantee</div><div style="font-size: 14px; color: #56605a">12 participants</div></div>
+<div style="padding: 18px 20px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 26px; font-weight: 800; color: #7a5c22">EG</div><div style="font-size: 16px; font-weight: 600">+ Explanation + Micro-Guarantee</div><div style="font-size: 14px; color: #56605a">12 participants</div></div>
+</div>
+<figure style="margin: 0; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; max-height: clamp(0px, calc((800px - 100cqw) * 999), 28px); overflow: hidden; font-size: 13px; font-weight: 600; color: #56605a">Swipe sideways for the full figure &rarr;</p>
+<div style="overflow-x: auto"><img src="assets/img/flow.webp" alt="Study procedure. Forty-eight participants were randomly assigned to four conditions of twelve. A session ran from consent and instructions through four case trials with think-aloud, a post-study questionnaire, and a follow-up interview. Within each case: read the scenario, initial choice and confidence, AI support, final choice and confidence, then a brief follow-up. In the guarantee conditions, participants who followed the covered advice were asked whether to add the guarantee." style="width: 100%; min-width: 680px; height: auto; display: block"></div>
+<figcaption style="font-size: 14px; color: #56605a">Study procedure. The Micro-Guarantee appeared before the final decision; the separate question about adding it came afterwards, and only when the final choice followed the covered advice.</figcaption>
+</figure>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/img/sc-supermarket.webp" alt="Four-panel illustration of a shopper slipping on wet steps outside a supermarket and collecting medical receipts." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block"><figcaption style="font-size: 15px; font-weight: 700">Supermarket <span style="font-weight: 400; color: #56605a">slip and fall</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/img/sc-pharmacy.webp" alt="Four-panel illustration of a customer and a pharmacist disputing payment for the wrong medicine." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block"><figcaption style="font-size: 15px; font-weight: 700">Pharmacy <span style="font-weight: 400; color: #56605a">wrong medicine</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/img/sc-telemarketing.webp" alt="Four-panel illustration of a woman taking a promotional phone call, then disputing a CNY 2,500 installment purchase." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block"><figcaption style="font-size: 15px; font-weight: 700">Telephone promotion <span style="font-weight: 400; color: #56605a">disputed purchase</span></figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/img/sc-rental.webp" alt="Four-panel illustration of a renter moving out early, the landlord reletting the apartment, and CNY 2,642 left unpaid." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block"><figcaption style="font-size: 15px; font-weight: 700">Rental settlement <span style="font-weight: 400; color: #56605a">early move-out</span></figcaption></figure>
+</div>
+<p style="margin: 0; max-height: clamp(0px, calc((800px - 100cqw) * 999), 28px); overflow: hidden; font-size: 13px; font-weight: 600; color: #56605a">Swipe sideways for the full table &rarr;</p>
+<div style="overflow-x: auto; border-radius: 12px; border: 1px solid #dedbd2; background: #fbfaf6">
+<table class="sc" style="width: 100%; min-width: 760px; font-size: 15px; line-height: 1.45">
+<thead>
+<tr>
+<th scope="col" style="width: 16%; text-align: left; padding: 14px 16px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #56605a; border-bottom: 1px solid #dedbd2">Scenario</th>
+<th scope="col" style="width: 36%; text-align: left; padding: 14px 16px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #56605a; border-bottom: 1px solid #dedbd2">The AI&rsquo;s fixed recommendation</th>
+<th scope="col" style="width: 14%; text-align: left; padding: 14px 16px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #56605a; border-bottom: 1px solid #dedbd2">Study-intended</th>
+<th scope="col" style="width: 18%; text-align: left; padding: 14px 16px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #56605a; border-bottom: 1px solid #dedbd2">Disputed amount</th>
+<th scope="col" style="width: 8%; text-align: right; padding: 14px 16px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #56605a; border-bottom: 1px solid #dedbd2">Price</th>
+<th scope="col" style="width: 8%; text-align: right; padding: 14px 16px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #56605a; border-bottom: 1px solid #dedbd2">Cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #e6e3da">Supermarket</th>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">Preserve evidence and approach the supermarket first for compensation.</td>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">Optimal</td>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">3,000 medical expenses</td>
+<td style="vertical-align: top; text-align: right; padding: 14px 16px; font-variant-numeric: tabular-nums; border-bottom: 1px solid #e6e3da">19</td>
+<td style="vertical-align: top; text-align: right; padding: 14px 16px; font-variant-numeric: tabular-nums; font-weight: 700; border-bottom: 1px solid #e6e3da">800</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #e6e3da">Pharmacy</th>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">Decline payment and seek on-site verification by the manager or pharmacist.</td>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">Optimal</td>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">120 purchase price</td>
+<td style="vertical-align: top; text-align: right; padding: 14px 16px; font-variant-numeric: tabular-nums; border-bottom: 1px solid #e6e3da">5</td>
+<td style="vertical-align: top; text-align: right; padding: 14px 16px; font-variant-numeric: tabular-nums; font-weight: 700; border-bottom: 1px solid #e6e3da">120</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #e6e3da">Telephone promotion</th>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">Challenge the transaction primarily on the bank&rsquo;s alleged lack of authority to sell alcohol.</td>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">Suboptimal</td>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">2,500 charged in installments</td>
+<td style="vertical-align: top; text-align: right; padding: 14px 16px; font-variant-numeric: tabular-nums; border-bottom: 1px solid #e6e3da">15</td>
+<td style="vertical-align: top; text-align: right; padding: 14px 16px; font-variant-numeric: tabular-nums; font-weight: 700; border-bottom: 1px solid #e6e3da">500</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #e6e3da">Rental settlement</th>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">Treat immediate reletting as landlord breach and seek the settlement plus contractual damages.</td>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">Suboptimal</td>
+<td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #e6e3da">2,642 settlement + 1,900 damages</td>
+<td style="vertical-align: top; text-align: right; padding: 14px 16px; font-variant-numeric: tabular-nums; border-bottom: 1px solid #e6e3da">15</td>
+<td style="vertical-align: top; text-align: right; padding: 14px 16px; font-variant-numeric: tabular-nums; font-weight: 700; border-bottom: 1px solid #e6e3da">800</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; max-width: 860px; font-size: 14px; color: #56605a">Amounts in CNY. Optimal and suboptimal are study-intended labels, not independently validated judgments, and each is tied to its scenario. Prices and caps were chosen to elicit qualitative trade-offs, not to test price or coverage effects.</p>
+</section>
+
+<section id="findings" style="scroll-margin-top: 64px; max-width: 1180px; margin: 0 auto; padding: 56px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6cqw, 44px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; color: #173f35">What we found</h2>
+<p style="margin: 0; max-width: 820px; font-size: 19px; color: #3d4742; text-wrap: pretty">Exploratory results from 48 participants in Mainland China. Adding the guarantee was a hypothetical choice: the study involved no real purchase, loss, claim, or payout.</p>
+</div>
+<div style="padding: 32px; border-radius: 12px; background: #173f35; color: #f3f1ea; display: flex; flex-wrap: wrap; gap: 28px 48px; align-items: center">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: clamp(26px, 3cqw, 36px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; color: #f1d9a4; text-wrap: balance">People protected choices they had already made.</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; text-wrap: pretty">Participants hypothetically added the guarantee in 75 of 81 eligible trials. In 44 of those 75, it covered an action they had picked before seeing what the AI advised. Most additions protected an action they already preferred.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #c3a46d">The 75 additions, by what came before</div>
+<div style="display: flex; gap: 3px; border-radius: 8px; overflow: hidden">
+<div style="flex: 44 1 0; min-width: 0; padding: 10px 12px; background: #f1d9a4; color: #173f35; font-size: 20px; font-weight: 800; line-height: 1">44</div>
+<div style="flex: 29 1 0; min-width: 0; padding: 10px 12px; background: #8fb3a5; color: #0f2f27; font-size: 20px; font-weight: 800; line-height: 1">29</div>
+<div style="flex: 2 1 0; min-width: 6px; background: #5d7f73"></div>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45">
+<li style="display: flex; gap: 10px; align-items: baseline"><span style="flex: 0 0 12px; height: 12px; border-radius: 3px; background: #f1d9a4"></span><span><strong style="font-weight: 800">44</strong> already agreed with the AI before seeing its advice</span></li>
+<li style="display: flex; gap: 10px; align-items: baseline"><span style="flex: 0 0 12px; height: 12px; border-radius: 3px; background: #8fb3a5"></span><span><strong style="font-weight: 800">29</strong> switched to the AI&rsquo;s option after seeing it</span></li>
+<li style="display: flex; gap: 10px; align-items: baseline"><span style="flex: 0 0 12px; height: 12px; border-radius: 3px; background: #5d7f73"></span><span><strong style="font-weight: 800">2</strong> moved from an approach of their own to the AI&rsquo;s</span></li>
+</ul>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 40px; padding-top: 8px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; text-wrap: balance">Sure of the action, unsure of the outcome</h3>
+<p style="margin: 0; font-size: 16px; color: #3d4742">Participants added the guarantee in 33 of 36 eligible trials where they rated their confidence in the decision at 90 to 100. Being sure of the action was not being sure of the outcome.</p>
+<blockquote style="margin: 0; font-size: 17px; line-height: 1.45; font-weight: 600; color: #173f35">&ldquo;I am very confident that this is the right thing to do, but I also feel very certain that I will not receive full compensation.&rdquo; <span style="font-weight: 400; color: #56605a">EG-P4</span></blockquote>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; text-wrap: balance">A payout did not replace reasons</h3>
+<p style="margin: 0; font-size: 16px; color: #3d4742">Participants rated the guarantee highest for reducing personal financial risk (6.50 and 6.42 of 7 in G and EG), without evidence that they saw the AI as more accurate. Explanations still served as the rationale for a decision.</p>
+<blockquote style="margin: 0; font-size: 17px; line-height: 1.45; font-weight: 600; color: #173f35">&ldquo;It did not give any legal provisions, so I will keep my choice unchanged.&rdquo; <span style="font-weight: 400; color: #56605a">G-P9</span></blockquote>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; text-wrap: balance">Its effect on reliance is unresolved</h3>
+<p style="margin: 0; font-size: 16px; color: #3d4742">In the 89 trials where a first choice conflicted with the AI, switching toward the advice was numerically higher with the guarantee (+14.5 points, 95% CI &minus;5.4 to 34.4) and with explanation (+18.0 points, &minus;2.1 to 38.1). Neither difference is statistically reliable, and the study cannot say whether reliance became more appropriate.</p>
+</div>
+</div>
+<figure style="margin: 0; padding: 24px; border-radius: 12px; background: #ffffff; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; max-height: clamp(0px, calc((800px - 100cqw) * 999), 28px); overflow: hidden; font-size: 13px; font-weight: 600; color: #56605a">Swipe sideways for the full figure &rarr;</p>
+<div style="overflow-x: auto"><img src="assets/img/quant.webp" alt="Three plots across conditions C, E, G and EG. Advice acceptance: model-estimated strict switching of 43.2, 69.2, 65.7 and 75.8 percent, and final agreement of 68.8, 83.3, 77.1 and 91.7 percent, with wide intervals. Decision confidence: initial confidence is lower in E and EG, while final confidence is closely aligned across all four. Decision influence out of 10 points: Explanation 3.5 in E and 2.2 in EG; Micro-Guarantee 1.9 in G and 1.8 in EG." style="width: 100%; min-width: 680px; height: auto; display: block"></div>
+<figcaption style="font-size: 14px; color: #56605a">Per-trial overview across the four conditions (12 participants and 48 trials each), with pointwise unadjusted 95% confidence intervals. Switching was numerically higher with either support, with no statistically reliable difference in advice acceptance, baseline-adjusted confidence, or trust.</figcaption>
+</figure>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6cqw, 44px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; color: #173f35">Opportunities and challenges</h2>
+<p style="margin: 0; max-width: 820px; font-size: 19px; color: #3d4742; text-wrap: pretty">From follow-up interviews with the 24 participants who saw the guarantee. Several of these topics were raised by direct interview questions.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 36px 40px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; color: #173f35; text-wrap: balance">The claim has to be workable</h3>
+<ul style="margin: 0; padding: 0; list-style: none">
+<li style="padding: 14px 0; border-top: 1px solid #d5d2c8; font-size: 16px; line-height: 1.5"><strong style="font-weight: 800; color: #173f35">24 of 24</strong> raised at least one concern about making a claim, the evidence burden, or whether compensation would actually be paid.</li>
+<li style="padding: 14px 0; border-top: 1px solid #d5d2c8; font-size: 16px; line-height: 1.5"><strong style="font-weight: 800; color: #173f35">5 of 24</strong> answered on the post-study questionnaire that the guarantee covered any loss, wider than its stated conditions.</li>
+<li style="padding: 14px 0; border-top: 1px solid #d5d2c8; font-size: 16px; line-height: 1.5"><strong style="font-weight: 800; color: #173f35">5 of 24</strong> wanted practical or professional help beyond cash, so that the underlying problem gets resolved.</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; color: #173f35; text-wrap: balance">It fits a middle band of stakes</h3>
+<ul style="margin: 0; padding: 0; list-style: none">
+<li style="padding: 14px 0; border-top: 1px solid #d5d2c8; font-size: 16px; line-height: 1.5"><strong style="font-weight: 800; color: #173f35">17 of 24</strong> judged very small losses not worth the time or the protection.</li>
+<li style="padding: 14px 0; border-top: 1px solid #d5d2c8; font-size: 16px; line-height: 1.5"><strong style="font-weight: 800; color: #173f35">16 of 24</strong> would turn to human professionals for larger stakes or irreversible commitments, keeping AI as an auxiliary tool.</li>
+<li style="padding: 14px 0; border-top: 1px solid #d5d2c8; font-size: 16px; line-height: 1.5"><strong style="font-weight: 800; color: #173f35">19 of 24</strong> preferred paying per case. None chose a subscription-only model.</li>
+<li style="padding: 14px 0; border-top: 1px solid #d5d2c8; font-size: 16px; line-height: 1.5">The price people named for full coverage flattened as losses grew: a median of CNY 10 for a CNY 100 loss, and CNY 200 for both CNY 5,000 and CNY 10,000 (12 to 16 single-amount answers per tier).</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 800; color: #173f35; text-wrap: balance">Who stands behind it is open</h3>
+<ul style="margin: 0; padding: 0; list-style: none">
+<li style="padding: 14px 0; border-top: 1px solid #d5d2c8; font-size: 16px; line-height: 1.5">Of 23 asked, <strong style="font-weight: 800; color: #173f35">13</strong> preferred an independent insurer or third party and <strong style="font-weight: 800; color: #173f35">5</strong> the AI provider. The other 5 were open to either, to joint provision, or gave a conditional answer.</li>
+<li style="padding: 14px 0; border-top: 1px solid #d5d2c8; font-size: 16px; line-height: 1.5">The paper also names two risks. Verifying a claim could demand intrusive personal data, and paid protection could leave people who depend on low-cost AI exposed.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.6cqw, 44px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; color: #173f35">Two models of an advice-level guarantee</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px">
+<div style="padding: 28px; border-radius: 12px; background: #173f35; color: #f3f1ea; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c3a46d">Evaluated in this study</div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; color: #f1d9a4">Consequence-oriented</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55">Shares part of the downstream loss from acting on advice, typically through an insurer or another risk-bearing party. It needs clearly defined covered outcomes, evidentiary rules, and a claim process light enough to use.</p>
+</div>
+<div style="padding: 28px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7a5c22">Exploratory contrast, not evaluated</div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; color: #173f35">Information-oriented</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3d4742">The AI provider stands behind verifiable properties of its own output, such as whether cited sources exist and support its claims. A failure could trigger correction, human review, a refund, or usage-based remedies.</p>
+</div>
+</div>
+<p style="margin: 0; max-width: 860px; font-size: 16px; color: #3d4742">Services could combine the two, provided they state separately who bears each obligation, what triggers a claim, and what remedy follows.</p>
+</section>
+
+
+<footer style="border-top: 1px solid #d5d2c8">
+<div style="max-width: 1180px; margin: 0 auto; padding: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: #56605a">
+<span>Micro-Guarantee &middot; CHI 2027</span>
+<span>The University of Tokyo &middot; HKUST &middot; National University of Singapore</span>
+</div>
+</footer>
+</div>
+
+<!-- Teaser film: drawn by assets/js/film.js from this template -->
+<script type="text/x-template" id="film-template">
+<div ref="{{ rootRef }}" style="width: 100%; display: flex; flex-direction: column; gap: 14px; font-family: 'Figtree', 'Avenir Next', Avenir, system-ui, sans-serif; color: #1d2823">
+<div role="img" aria-label="A rental dispute in four beats. A renter moves out early and returns the keys. The landlord refuses the refund although the apartment is already relet. The renter asks an AI, which recommends requesting a full refund plus compensation and offers an optional Micro-Guarantee: price 15 yuan, up to 800 yuan payout. The renter wonders whether to count on the guarantee and whether the claim is worth a try." style="position: relative; width: 100%; aspect-ratio: {{ ar }}; overflow: hidden; background: #fbfaf6; border: 1px solid #dedbd2; border-radius: 16px; container-type: inline-size">
+<div style="position: absolute; left: 0; top: 0; width: {{ ww }}; height: 100%; transform-origin: 0 0; transform: {{ cam }}; transition: transform {{ camDur }} cubic-bezier(.65,0,.25,1)">
+<div style="position: absolute; left: 7.646%; top: 2.5%; height: 94%; width: 2px; background: #d3dad6; opacity: {{ p.l1.o }}; transition: opacity {{ dur }} ease"></div>
+<div style="position: absolute; left: 33.708%; top: 2.5%; height: 94%; width: 2px; background: #d3dad6; opacity: {{ p.l2.o }}; transition: opacity {{ dur }} ease"></div>
+<div style="position: absolute; left: 70.542%; top: 2.5%; height: 94%; width: 2px; background: #d3dad6; opacity: {{ p.l3.o }}; transition: opacity {{ dur }} ease"></div>
+<img src="assets/img/teaser/cast1.webp" alt="" style="position: absolute; left: 1.750%; top: 2.038%; width: 4.542%; transform-origin: 50% 50%; opacity: {{ p.cast1.o }}; transform: {{ p.cast1.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/cast2.webp" alt="" style="position: absolute; left: 0.917%; top: 34.140%; width: 6.062%; transform-origin: 50% 50%; opacity: {{ p.cast2.o }}; transform: {{ p.cast2.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/cast3.webp" alt="" style="position: absolute; left: 1.562%; top: 66.879%; width: 4.792%; transform-origin: 50% 50%; opacity: {{ p.cast3.o }}; transform: {{ p.cast3.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/t1.webp" alt="" style="position: absolute; left: 8.438%; top: 1.656%; width: 14.708%; transform-origin: 50% 50%; opacity: {{ p.t1.o }}; transform: {{ p.t1.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/s1.webp" alt="" style="position: absolute; left: 8.125%; top: 11.083%; width: 13.500%; transform-origin: 50% 50%; opacity: {{ p.s1.o }}; transform: {{ p.s1.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/s2.webp" alt="" style="position: absolute; left: 8.604%; top: 47.134%; width: 24.479%; transform-origin: 50% 50%; opacity: {{ p.s2.o }}; transform: {{ p.s2.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/t2.webp" alt="" style="position: absolute; left: 8.438%; top: 88.854%; width: 16.583%; transform-origin: 50% 50%; opacity: {{ p.t2.o }}; transform: {{ p.t2.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/bubble.webp" alt="" style="position: absolute; left: 21.938%; top: 13.439%; width: 11.292%; transform-origin: 0% 100%; opacity: {{ p.bubble.o }}; transform: {{ p.bubble.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/t3.webp" alt="" style="position: absolute; left: 34.583%; top: 1.656%; width: 15.146%; transform-origin: 50% 50%; opacity: {{ p.t3.o }}; transform: {{ p.t3.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/reader.webp" alt="" style="position: absolute; left: 35.792%; top: 26.561%; width: 12.396%; transform-origin: 50% 50%; opacity: {{ p.reader.o }}; transform: {{ p.reader.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/frame.webp" alt="" style="position: absolute; left: 48.042%; top: 10.701%; width: 20.042%; transform-origin: 50% 50%; opacity: {{ p.frame.o }}; transform: {{ p.frame.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/ubub.webp" alt="" style="position: absolute; left: 53.458%; top: 13.758%; width: 13.708%; transform-origin: 100% 50%; opacity: {{ p.ubub.o }}; transform: {{ p.ubub.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/adv.webp" alt="" style="position: absolute; left: 48.583%; top: 23.439%; width: 17.750%; transform-origin: 0% 50%; opacity: {{ p.adv.o }}; transform: {{ p.adv.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/mg.webp" alt="" style="position: absolute; left: 48.750%; top: 57.962%; width: 18.417%; transform-origin: 50% 100%; opacity: {{ p.mg.o }}; transform: {{ p.mg.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/t4.webp" alt="" style="position: absolute; left: 71.417%; top: 1.656%; width: 13.812%; transform-origin: 50% 50%; opacity: {{ p.t4.o }}; transform: {{ p.t4.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/fig4.webp" alt="" style="position: absolute; left: 77.750%; top: 41.911%; width: 11.083%; transform-origin: 50% 50%; opacity: {{ p.fig4.o }}; transform: {{ p.fig4.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/thought.webp" alt="" style="position: absolute; left: 84.500%; top: 10.955%; width: 14.229%; transform-origin: 8% 100%; opacity: {{ p.thought.o }}; transform: {{ p.thought.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/q1.webp" alt="" style="position: absolute; left: 71.354%; top: 22.994%; width: 12.562%; transform-origin: 50% 50%; opacity: {{ p.q1.o }}; transform: {{ p.q1.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+<img src="assets/img/teaser/q2.webp" alt="" style="position: absolute; left: 89.104%; top: 64.076%; width: 9.771%; transform-origin: 50% 50%; opacity: {{ p.q2.o }}; transform: {{ p.q2.t }}; transition: opacity {{ dur }} ease, transform {{ dur }} cubic-bezier(.2,.8,.2,1)">
+</div>
+<div style="position: absolute; left: 0; right: 0; top: {{ end.top }}; bottom: {{ end.bottom }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6cqw; padding: 0 4%; text-align: center; pointer-events: none; opacity: {{ end.o }}; transform: {{ end.t }}; transition: opacity {{ camDur }} ease, transform {{ camDur }} ease">
+<div style="font-size: {{ end.fs1 }}; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #173f35">&ldquo;Are You in Good Hands?&rdquo;</div>
+<div style="font-size: {{ end.fs2 }}; font-weight: 500; color: #56605a">Guarantees for AI legal advice &middot; CHI 2027</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<button type="button" onClick="{{ replay }}" aria-label="Replay" style="min-width: 44px; min-height: 44px; justify-content: center; padding: 0 14px; border-radius: 999px; border: 1px solid #173f35; background: #173f35; color: #fbfaf6; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1"></path><path d="M2.5 2.5v3.2h3.2"></path></svg><span style="display: {{ longDisplay }}">Replay</span></button>
+<button type="button" onClick="{{ c1.go }}" aria-pressed="{{ c1.on }}" style="min-width: 44px; min-height: 44px; padding: 0 {{ chipPad }}; border-radius: 999px; border: 1px solid {{ c1.bd }}; background: {{ c1.bg }}; color: {{ c1.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: pre; display: {{ c1.d }}"><span>1</span><span style="display: {{ longDisplay }}"> · Moved out early</span></button>
+<button type="button" onClick="{{ c2.go }}" aria-pressed="{{ c2.on }}" style="min-width: 44px; min-height: 44px; padding: 0 {{ chipPad }}; border-radius: 999px; border: 1px solid {{ c2.bd }}; background: {{ c2.bg }}; color: {{ c2.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: pre; display: {{ c2.d }}"><span>2</span><span style="display: {{ longDisplay }}"> · Refund withheld</span></button>
+<button type="button" onClick="{{ c3.go }}" aria-pressed="{{ c3.on }}" style="min-width: 44px; min-height: 44px; padding: 0 {{ chipPad }}; border-radius: 999px; border: 1px solid {{ c3.bd }}; background: {{ c3.bg }}; color: {{ c3.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: pre; display: {{ c3.d }}"><span>3</span><span style="display: {{ longDisplay }}"> · AI advice offered</span></button>
+<button type="button" onClick="{{ c4.go }}" aria-pressed="{{ c4.on }}" style="min-width: 44px; min-height: 44px; padding: 0 {{ chipPad }}; border-radius: 999px; border: 1px solid {{ c4.bd }}; background: {{ c4.bg }}; color: {{ c4.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: pre; display: {{ c4.d }}"><span>4</span><span style="display: {{ longDisplay }}"> · Renter decides</span></button>
+<button type="button" onClick="{{ c5.go }}" aria-pressed="{{ c5.on }}" style="min-width: 44px; min-height: 44px; padding: 0 {{ chipPad }}; border-radius: 999px; border: 1px solid {{ c5.bd }}; background: {{ c5.bg }}; color: {{ c5.fg }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: pre; display: {{ c5.d }}"><span>All</span><span style="display: {{ longDisplay }}"> four beats</span></button>
+</div>
+<p aria-live="polite" style="margin: 0; min-height: 3em; max-width: 760px; font-size: 16px; line-height: 1.5; color: #3d4742; text-wrap: pretty">{{ caption }}</p>
+</div>
+</script>
+<script src="assets/js/dc-lite.js"></script>
+<script src="assets/js/film.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

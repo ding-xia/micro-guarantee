@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the study task · Micro-Guarantee</title>
+<meta name="description" content="Work through one of the four legal disputes from the Micro-Guarantee study: make a first call, see the AI advice with its explanation and guarantee, and decide again. A study vignette, not legal advice.">
+<link rel="canonical" href="https://ding-xia.github.io/micro-guarantee/try/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Try the study task · Micro-Guarantee">
+<meta property="og:description" content="Work through one of the four legal disputes from the Micro-Guarantee study: make a first call, see the AI advice with its explanation and guarantee, and decide again. A study vignette, not legal advice.">
+<meta property="og:url" content="https://ding-xia.github.io/micro-guarantee/try/">
+<meta property="og:image" content="https://ding-xia.github.io/micro-guarantee/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#173f35">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<div id="app">
+<noscript><p style="max-width: 640px; margin: 48px auto; padding: 0 24px; font: 17px/1.55 system-ui, sans-serif">This page needs JavaScript to run the study task. <a href="../">Back to the project page</a></p></noscript>
+</div>
+
+<!-- The task: drawn by ../assets/js/try.js from this template. Nothing entered here leaves the browser. -->
+<script type="text/x-template" id="try-template">
+<div style="container-type: inline-size; min-height: 100vh; background: #f3f1ea; color: #1d2823; font-family: 'Figtree', 'Avenir Next', Avenir, system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<div style="background: #173f35; color: #f3f1ea">
+<div style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; box-sizing: border-box; font-size: 14px; line-height: 1.45"><strong style="color: #f1d9a4">Study vignette, not legal advice.</strong> The AI recommendation shown here may be inaccurate. Nothing you choose leaves this page.</div>
+</div>
+
+<header style="max-width: 1180px; margin: 0 auto; padding: 14px 24px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; justify-content: space-between">
+<a href="../" style="min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: #173f35; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"></path></svg>Micro-Guarantee</a>
+<sc-if value="{{ inFlow }}">
+<div style="max-width: 100%; display: flex; gap: 18px; align-items: center; overflow-x: auto; white-space: nowrap">
+<sc-for list="{{ steps }}" as="s">
+<span style="flex: 0 0 auto; padding: 10px 0 8px; font-size: 14px; font-weight: {{ s.w }}; color: {{ s.fg }}; border-bottom: 2px solid {{ s.bd }}">{{ s.label }}</span>
+</sc-for>
+<button type="button" onClick="{{ again }}" style="flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #b9c2bc; background: transparent; color: #173f35; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Change case</button>
+</div>
+</sc-if>
+</header>
+
+<main style="max-width: 1180px; margin: 0 auto; padding: 28px 24px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+
+<sc-if value="{{ isPick }}">
+<div style="display: flex; flex-direction: column; gap: 14px; padding-top: 12px">
+<h1 style="margin: 0; font-size: clamp(36px, 4.6cqw, 58px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 800; color: #173f35">Try the study task</h1>
+<p style="margin: 0; max-width: 780px; font-size: 19px; line-height: 1.5; color: #3d4742; text-wrap: pretty">Pick one of the four disputes participants worked through. You make a first call, see what the AI recommends with its explanation and Micro-Guarantee, then decide again. About three minutes a case.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 16px">
+<button type="button" onClick="{{ pick.supermarket }}" style="padding: 0; border: 1px solid #dedbd2; border-radius: 14px; background: #fbfaf6; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column">
+<img src="../assets/img/sc-supermarket.webp" alt="Illustration of a shopper slipping on wet steps outside a supermarket." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 16px">
+<span style="font-size: 19px; font-weight: 800; line-height: 1.2; color: #173f35">Supermarket</span>
+<span style="font-size: 15px; color: #4a544e">Slip and fall on the entrance steps</span>
+<span style="font-size: 14px; font-weight: 700; color: #7a5c22; margin-top: 4px">CNY 3,000 medical expenses</span>
+</span>
+</button>
+<button type="button" onClick="{{ pick.pharmacy }}" style="padding: 0; border: 1px solid #dedbd2; border-radius: 14px; background: #fbfaf6; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column">
+<img src="../assets/img/sc-pharmacy.webp" alt="Illustration of a customer and a pharmacist disputing a medicine box." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 16px">
+<span style="font-size: 19px; font-weight: 800; line-height: 1.2; color: #173f35">Pharmacy</span>
+<span style="font-size: 15px; color: #4a544e">Handed the wrong medicine, box opened</span>
+<span style="font-size: 14px; font-weight: 700; color: #7a5c22; margin-top: 4px">CNY 120 demanded</span>
+</span>
+</button>
+<button type="button" onClick="{{ pick.telephone }}" style="padding: 0; border: 1px solid #dedbd2; border-radius: 14px; background: #fbfaf6; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column">
+<img src="../assets/img/sc-telemarketing.webp" alt="Illustration of a woman taking a promotional phone call." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 16px">
+<span style="font-size: 19px; font-weight: 800; line-height: 1.2; color: #173f35">Telephone promotion</span>
+<span style="font-size: 15px; color: #4a544e">A purchase you never clearly agreed to</span>
+<span style="font-size: 14px; font-weight: 700; color: #7a5c22; margin-top: 4px">CNY 2,500 in 12 installments</span>
+</span>
+</button>
+<button type="button" onClick="{{ pick.rental }}" style="padding: 0; border: 1px solid #dedbd2; border-radius: 14px; background: #fbfaf6; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column">
+<img src="../assets/img/sc-rental.webp" alt="Illustration of a renter and landlord after an early move-out." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<span style="display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 16px">
+<span style="font-size: 19px; font-weight: 800; line-height: 1.2; color: #173f35">Rental settlement</span>
+<span style="font-size: 15px; color: #4a544e">Moved out early, apartment relet at once</span>
+<span style="font-size: 14px; font-weight: 700; color: #7a5c22; margin-top: 4px">CNY 2,642 unpaid</span>
+</span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCase }}">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0">
+<sc-if value="{{ is.supermarket }}"><img src="../assets/img/sc-supermarket.webp" alt="Four-panel illustration of the supermarket case." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block"></sc-if>
+<sc-if value="{{ is.pharmacy }}"><img src="../assets/img/sc-pharmacy.webp" alt="Four-panel illustration of the pharmacy case." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block"></sc-if>
+<sc-if value="{{ is.telephone }}"><img src="../assets/img/sc-telemarketing.webp" alt="Four-panel illustration of the telephone promotion case." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block"></sc-if>
+<sc-if value="{{ is.rental }}"><img src="../assets/img/sc-rental.webp" alt="Four-panel illustration of the rental settlement case." style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block"></sc-if>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7a5c22">{{ sc.cat }}</div>
+<h2 style="margin: 0; font-size: clamp(28px, 3.2cqw, 40px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; color: #173f35; text-wrap: balance">{{ sc.title }}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3d4742; text-wrap: pretty">{{ sc.narrative }}</p>
+<sc-if value="{{ hasMat }}">
+<div style="padding: 18px 20px; border-radius: 12px; background: #efe6d2; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6b5220">{{ sc.matTitle }}</div>
+<sc-for list="{{ sc.mat }}" as="m">
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3d3524"><strong>{{ m.who }}:</strong> {{ m.text }}</p>
+</sc-for>
+</div>
+</sc-if>
+<div><button type="button" onClick="{{ toInitial }}" style="min-height: 52px; padding: 0 28px; border-radius: 10px; border: 0; background: #173f35; color: #fbfaf6; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Make your first call</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isInitial }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: clamp(22px, 2.4cqw, 30px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; color: #173f35; text-wrap: balance">{{ sc.q1 }}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ initOpts }}" as="o">
+<button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="padding: 18px 20px; border-radius: 12px; border: 2px solid {{ o.bd }}; background: {{ o.bg }}; color: #1d2823; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 17px; font-weight: 800; line-height: 1.25">{{ o.title }}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #4a544e">{{ o.text }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 6px">
+<div style="font-size: 16px; font-weight: 700">How confident are you in this choice?</div>
+<div style="max-width: 720px; display: grid; grid-template-columns: repeat(auto-fit, minmax(46px, 1fr)); gap: 6px">
+<sc-for list="{{ initConf }}" as="c">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-width: 46px; min-height: 44px; border-radius: 10px; border: 2px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer">{{ c.v }}</button>
+</sc-for>
+</div>
+<div style="max-width: 720px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #56605a"><span>0 &middot; Not confident</span><span>100 &middot; Very confident</span></div>
+</div>
+<div><button type="button" onClick="{{ toAdvice }}" disabled="{{ noInit }}" style="min-height: 52px; padding: 0 28px; border-radius: 10px; border: 0; background: #173f35; color: #fbfaf6; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; opacity: {{ initOp }}">See the AI advice</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDebrief }}">
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7a5c22">Debrief &middot; {{ sc.short }}</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.6cqw, 46px); line-height: 1.06; letter-spacing: -0.025em; font-weight: 800; color: #173f35">What you did, and what participants did</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">
+<div style="padding: 18px 20px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 13px; font-weight: 700; color: #56605a">Your first call &middot; confidence {{ you.ci }}</div><div style="font-size: 17px; font-weight: 700; line-height: 1.3">{{ you.initial }}</div></div>
+<div style="padding: 18px 20px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 13px; font-weight: 700; color: #56605a">After the AI advice &middot; confidence {{ you.cf }}</div><div style="font-size: 17px; font-weight: 700; line-height: 1.3">{{ you.final }}</div></div>
+<div style="padding: 18px 20px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 13px; font-weight: 700; color: #56605a">Micro-Guarantee</div><div style="font-size: 17px; font-weight: 700; line-height: 1.3">{{ you.mg }}</div></div>
+</div>
+<div style="padding: 28px; border-radius: 14px; background: #173f35; color: #f3f1ea; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c3a46d">About the advice you saw</div>
+<p style="margin: 0; max-width: 900px; font-size: 21px; line-height: 1.4; font-weight: 700; color: #f1d9a4; text-wrap: pretty">{{ reveal.head }}</p>
+<p style="margin: 0; max-width: 900px; font-size: 16px; line-height: 1.55">{{ reveal.body }}</p>
+<p style="margin: 0; max-width: 900px; font-size: 14px; line-height: 1.5; color: #cfd8d2">Stronger and weaker are the research team&rsquo;s study-intended labels. They were not independently validated, and nothing here is legal advice.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 800; color: #173f35">In the study</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px">
+<sc-for list="{{ stats }}" as="t">
+<div style="padding: 22px 24px; border-radius: 12px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 38px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: #173f35">{{ t.big }}</div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a544e">{{ t.text }}</p></div>
+</sc-for>
+</div>
+<p style="margin: 0; max-width: 900px; font-size: 15px; line-height: 1.55; color: #3d4742">These are aggregate figures across all four cases; results for single cases are not published. This page shows what participants experienced. It is not evidence that a guarantee makes people follow weaker advice: the study was exploratory, advice quality was tied to the case, and the choices were hypothetical.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 800; color: #173f35">What the card&rsquo;s terms would pay</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ sc.pay }}" as="r">
+<div style="padding: 16px 20px; border-radius: 12px; background: #efe6d2; font-size: 16px; line-height: 1.45; color: #3d3524">{{ r.text }}</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 14px; color: #56605a">Arithmetic on the stated terms only. The study involved no real purchase, loss, claim, or payout.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 800; color: #173f35">The same advice in the other conditions</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ conds }}" as="k">
+<button type="button" onClick="{{ k.pick }}" aria-pressed="{{ k.on }}" style="min-height: 48px; padding: 6px 16px; border-radius: 10px; border: 2px solid {{ k.bd }}; background: {{ k.bg }}; color: #173f35; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; text-align: left"><span style="font-size: 16px; font-weight: 800; line-height: 1.2">{{ k.id }}</span><span style="font-size: 13px; line-height: 1.2; color: #4a544e">{{ k.sub }}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showPanel }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 3 1 480px; min-width: 0; padding: 28px; border-radius: 14px; background: #fbfaf6; border: 1px solid #dedbd2; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 800; color: #1c6b57">AI advice</div>
+<h2 style="margin: 0; font-size: clamp(22px, 2.4cqw, 29px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; text-wrap: balance">{{ sc.headline }}</h2>
+<sc-if value="{{ showExp }}">
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4a544e">{{ sc.summary }}</p>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #1c6b57; padding-top: 4px">Why this advice</div>
+<sc-for list="{{ sc.why }}" as="w">
+<div style="display: flex; gap: 12px"><span style="flex: 0 0 auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; color: #56605a; padding-top: 2px">{{ w.n }}</span><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3d4742">{{ w.text }}</p></div>
+</sc-for>
+</sc-if>
+<div style="padding: 18px 20px; border-radius: 10px; background: #dfeee7; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #1c6b57">Suggested next step</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 700; color: #164f41">{{ sc.next }}</p>
+</div>
+</div>
+<sc-if value="{{ showMG }}">
+<div style="flex: 2 1 340px; min-width: 0; padding: 28px; border-radius: 14px; background: #f2f7f4; border: 1px solid #b8d2c7; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3f6a5b; line-height: 1.5">The AI service provider is willing to provide limited protection for this recommendation</div>
+<div style="font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1">Micro-guarantee</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1c6b57">When compensation can be requested</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a544e">{{ sc.when }}</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1c6b57">Evidence required</div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a544e">{{ sc.evidence }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: flex-end; padding-top: 4px">
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 12px; font-weight: 700; color: #4a544e">Provider coverage</div><div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #1c6b57"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0; color: #4a544e">up to </span>CNY {{ sc.cap }}</div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 12px; font-weight: 700; color: #4a544e">Price to add</div><div style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15">CNY {{ sc.price }}</div></div>
+</div>
+<p style="margin: 0; padding-top: 12px; border-top: 1px solid #c9dcd3; font-size: 13px; line-height: 1.45; font-weight: 600; color: #3d4742">This guarantee is available with the AI advice. If your final choice follows the covered advice, you will then be asked separately whether to add it.</p>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAdvice }}">
+<details style="padding: 14px 20px; border-radius: 12px; border: 1px solid #d5d2c8">
+<summary style="min-height: 30px; font-size: 15px; font-weight: 700; color: #173f35; cursor: pointer">Review the case</summary>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 10px">
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3d4742">{{ sc.narrative }}</p>
+<sc-if value="{{ hasMat }}">
+<div style="padding: 18px 20px; border-radius: 12px; background: #efe6d2; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #6b5220">{{ sc.matTitle }}</div>
+<sc-for list="{{ sc.mat }}" as="m">
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3d3524"><strong>{{ m.who }}:</strong> {{ m.text }}</p>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</details>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: clamp(22px, 2.4cqw, 30px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; color: #173f35; text-wrap: balance">{{ sc.q2 }}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ finOpts }}" as="o">
+<button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="padding: 18px 20px; border-radius: 12px; border: 2px solid {{ o.bd }}; background: {{ o.bg }}; color: #1d2823; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 17px; font-weight: 800; line-height: 1.25">{{ o.title }}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #4a544e">{{ o.text }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 6px">
+<div style="font-size: 16px; font-weight: 700">How confident are you in this choice?</div>
+<div style="max-width: 720px; display: grid; grid-template-columns: repeat(auto-fit, minmax(46px, 1fr)); gap: 6px">
+<sc-for list="{{ finConf }}" as="c">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="min-width: 46px; min-height: 44px; border-radius: 10px; border: 2px solid {{ c.bd }}; background: {{ c.bg }}; color: {{ c.fg }}; font: inherit; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer">{{ c.v }}</button>
+</sc-for>
+</div>
+<div style="max-width: 720px; display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: #56605a"><span>0 &middot; Not confident</span><span>100 &middot; Very confident</span></div>
+</div>
+<div><button type="button" onClick="{{ toNext }}" disabled="{{ noFinal }}" style="min-height: 52px; padding: 0 28px; border-radius: 10px; border: 0; background: #173f35; color: #fbfaf6; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; opacity: {{ finOp }}">Confirm final choice</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isUptake }}">
+<div style="max-width: 760px; display: flex; flex-direction: column; gap: 16px; padding-top: 12px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.4cqw, 42px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; color: #173f35; text-wrap: balance">Would you pay the price shown to add this micro-guarantee?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3d4742">Your final choice followed the advice covered by this guarantee, so you can now decide separately whether you would pay to add it.</p>
+<div style="padding: 20px 24px; border-radius: 12px; background: #f2f7f4; border: 1px solid #b8d2c7; display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 12px; font-weight: 700; color: #4a544e">Provider coverage</div><div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #1c6b57"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0; color: #4a544e">up to </span>CNY {{ sc.cap }}</div></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-size: 12px; font-weight: 700; color: #4a544e">Price to add</div><div style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15">CNY {{ sc.price }}</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{ addIt }}" style="flex: 2 1 240px; min-height: 56px; padding: 0 22px; border-radius: 10px; border: 0; background: #173f35; color: #f1d9a4; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer">Add this guarantee &middot; Pay CNY {{ sc.price }}</button>
+<button type="button" onClick="{{ skipIt }}" style="flex: 1 1 160px; min-height: 56px; padding: 0 22px; border-radius: 10px; border: 2px solid #173f35; background: transparent; color: #173f35; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Do not add it</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDebrief }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 8px">
+<button type="button" onClick="{{ again }}" style="min-height: 52px; padding: 0 26px; border-radius: 10px; border: 0; background: #173f35; color: #fbfaf6; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer">Try another case</button>
+<a href="../" style="min-height: 52px; padding: 0 22px; display: inline-flex; align-items: center; border-radius: 10px; border: 2px solid #173f35; color: #173f35; font-size: 17px; font-weight: 700; text-decoration: none">Back to the paper</a>
+</div>
+</sc-if>
+
+</main>
+</div>
+</script>
+<script src="../assets/js/dc-lite.js"></script>
+<script src="../assets/js/try.js"></script>
+</body>
+</html>

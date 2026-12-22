@@ -1,0 +1,73 @@
+/* Project page behaviour: the "Worth a try?" card and the section highlight in the nav. */
+(function () {
+  'use strict';
+
+  // "Worth a try?": show what study participants did once the visitor has chosen.
+  const add = document.getElementById('btn-add');
+  const pass = document.getElementById('btn-pass');
+  const reveal = document.getElementById('reveal');
+  const verdict = document.getElementById('reveal-verdict');
+  const aside = document.getElementById('reveal-aside');
+
+  const copy = {
+    add: {
+      verdict: 'You added it. So did most participants.',
+      aside:
+        'They added it when they doubted the advice, and also when they were confident in the action but unsure it would succeed.'
+    },
+    pass: {
+      verdict: 'You passed. Most participants did not.',
+      aside:
+        'Where participants explained declining, the dispute felt too small to protect (a CNY 120 pharmacy charge) or the cap seemed too low.'
+    }
+  };
+
+  function choose(choice) {
+    add.setAttribute('aria-pressed', choice === 'add' ? 'true' : 'false');
+    pass.setAttribute('aria-pressed', choice === 'pass' ? 'true' : 'false');
+    add.style.borderColor = choice === 'add' ? '#ffffff' : '#f1d9a4';
+    pass.style.borderColor = choice === 'pass' ? '#f1d9a4' : '#7f978d';
+    verdict.textContent = copy[choice].verdict;
+    aside.textContent = copy[choice].aside;
+    reveal.hidden = false;
+  }
+
+  if (add && pass && reveal) {
+    add.addEventListener('click', function () {
+      choose('add');
+    });
+    pass.addEventListener('click', function () {
+      choose('pass');
+    });
+  }
+
+  // Nav: mark the section that is currently on screen.
+  const links = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+  const byId = {};
+  links.forEach(function (link) {
+    byId[link.getAttribute('href').slice(1)] = link;
+  });
+  const sections = Object.keys(byId)
+    .map(function (id) {
+      return document.getElementById(id);
+    })
+    .filter(Boolean);
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          links.forEach(function (link) {
+            link.removeAttribute('aria-current');
+          });
+          byId[entry.target.id].setAttribute('aria-current', 'true');
+        });
+      },
+      { rootMargin: '-35% 0px -60% 0px' }
+    );
+    sections.forEach(function (section) {
+      spy.observe(section);
+    });
+  }
+})();

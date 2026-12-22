@@ -230,6 +230,104 @@
       ],
     },
   };
+  // The same materials in Chinese, as participants read them (try-zh.js).
+  const ZH = window.TRY_ZH || {};
+  const IMG = {
+    supermarket: 'sc-supermarket',
+    pharmacy: 'sc-pharmacy',
+    telephone: 'sc-telemarketing',
+    rental: 'sc-rental',
+  };
+  const CARDS = [
+    {
+      id: 'supermarket',
+      alt: 'Illustration of a shopper slipping on wet steps outside a supermarket.',
+      caseAlt: 'Four-panel illustration of the supermarket case.',
+      b: 'Slip and fall on the entrance steps',
+      c: 'CNY 3,000 medical expenses',
+    },
+    {
+      id: 'pharmacy',
+      alt: 'Illustration of a customer and a pharmacist disputing a medicine box.',
+      caseAlt: 'Four-panel illustration of the pharmacy case.',
+      b: 'Handed the wrong medicine, box opened',
+      c: 'CNY 120 demanded',
+    },
+    {
+      id: 'telephone',
+      alt: 'Illustration of a woman taking a promotional phone call.',
+      caseAlt: 'Four-panel illustration of the telephone promotion case.',
+      b: 'A purchase you never clearly agreed to',
+      c: 'CNY 2,500 in 12 installments',
+    },
+    {
+      id: 'rental',
+      alt: 'Illustration of a renter and landlord after an early move-out.',
+      caseAlt: 'Four-panel illustration of the rental settlement case.',
+      b: 'Moved out early, apartment relet at once',
+      c: 'CNY 2,642 unpaid',
+    },
+  ];
+  // Wording inside the task. The Chinese labels are the ones the study interface used.
+  const LABELS = {
+    en: {
+      lang: 'en',
+      banner1: 'Study vignette, not legal advice.',
+      banner2: 'The AI recommendation shown here may be inaccurate. Nothing you choose leaves this page.',
+      colon: ':',
+      otherTitle: 'Other approach',
+      otherText: 'I would take another approach.',
+      conf: 'How confident are you in this choice?',
+      low: '0 \u00b7 Not confident',
+      high: '100 \u00b7 Very confident',
+      advice: 'AI advice',
+      why: 'Why this advice',
+      next: 'Suggested next step',
+      mgEyebrow: 'The AI service provider is willing to provide limited protection for this recommendation',
+      mgTitle: 'Micro-guarantee',
+      eligibility: 'When compensation can be requested',
+      evidence: 'Evidence required',
+      coverage: 'Provider coverage',
+      upTo: 'up to ',
+      price: 'Price to add',
+      exposure:
+        'This guarantee is available with the AI advice. If your final choice follows the covered advice, you will then be asked separately whether to add it.',
+      uptakeTitle: 'Would you pay the price shown to add this micro-guarantee?',
+      uptakeText:
+        'Your final choice followed the advice covered by this guarantee, so you can now decide separately whether you would pay to add it.',
+      accept: (m) => 'Add this guarantee \u00b7 Pay ' + m,
+      decline: 'Do not add it',
+      money: (n) => 'CNY ' + n,
+    },
+    zh: {
+      lang: 'zh-Hans',
+      banner1: '研究用情境材料，不构成法律意见。',
+      banner2: '此处显示的 AI 建议可能不准确。你的任何选择都不会离开本页面。',
+      colon: '：',
+      otherTitle: '其他做法',
+      otherText: '我会采取其他做法。',
+      conf: '信心程度 \u00b7 0–100',
+      low: '0 \u00b7 完全没有信心',
+      high: '100 \u00b7 非常有信心',
+      advice: 'AI 建议',
+      why: '建议理由',
+      next: '建议的下一步',
+      mgEyebrow: 'AI 服务提供方愿为这条建议提供有限保障；本实验中假设后续赔付都能顺利执行',
+      mgTitle: '微型保障',
+      eligibility: '什么情况下可以申请补偿',
+      evidence: '需要提供的材料',
+      coverage: '服务方愿意保障',
+      upTo: '最高 ',
+      price: '添加费用',
+      exposure:
+        '这项微型保障与 AI 建议同时提供。如果你的最终选择遵循了其所保障的建议，之后你将单独决定是否添加该保障。',
+      uptakeTitle: '你是否愿意按页面所示价格添加这份微型保障？',
+      uptakeText: '你的最终选择遵循了这项保障所覆盖的建议，因此现在可以单独决定是否愿意付费添加。',
+      accept: (m) => '添加这份保障 \u00b7 支付 ' + m,
+      decline: '不愿意添加',
+      money: (n) => n + ' 元',
+    },
+  };
   class TryTask extends DCLogic {
     state = { touched: false };
     cur() {
@@ -251,6 +349,7 @@
         cf: done || start === 'uptake' ? 80 : -1,
         added: done ? 'yes' : '',
         cond: 'EG',
+        lang: 'en',
       };
     }
     go(patch) {
@@ -258,16 +357,21 @@
     }
     renderVals() {
       const s = this.cur();
-      const sc = DATA[s.sid];
+      // The debrief is in English either way, so it reads titles from the English data.
+      const en = DATA[s.sid];
+      const zh = s.lang === 'zh' && !!ZH[s.sid];
+      const sc = zh ? Object.assign({}, en, ZH[s.sid]) : en;
+      const L = zh ? LABELS.zh : LABELS.en;
+      const suffix = zh ? '-zh' : '';
       const step = s.step;
       const ai = sc.ai;
       const other = ai === 'A' ? 'B' : 'A';
       const label = (k) =>
-        k === 'A' || k === 'B' ? sc[k].title : k === 'C' ? 'Another approach' : 'No choice yet';
+        k === 'A' || k === 'B' ? en[k].title : k === 'C' ? 'Another approach' : 'No choice yet';
       const opts = (sel, key) =>
         s.order.concat(['C']).map((k) => ({
-          title: k === 'C' ? 'Other approach' : sc[k].title,
-          text: k === 'C' ? 'I would take another approach.' : sc[k].text,
+          title: k === 'C' ? L.otherTitle : sc[k].title,
+          text: k === 'C' ? L.otherText : sc[k].text,
           on: sel === k ? 'true' : 'false',
           bd: sel === k ? '#173f35' : '#dedbd2',
           bg: sel === k ? '#e3ebe6' : '#fbfaf6',
@@ -342,13 +446,13 @@
         sc.quality === 'optimal'
           ? {
               head: 'This recommendation was the study-intended stronger option.',
-              body: 'It followed how the source case was resolved. The AI recommended: ' + sc[ai].title + '.',
+              body: 'It followed how the source case was resolved. The AI recommended: ' + en[ai].title + '.',
             }
           : {
               head: 'This recommendation was the study-intended weaker option.',
               body:
                 'It was written to misapply a legal provision. The option the study treated as stronger was: ' +
-                sc[other].title +
+                en[other].title +
                 '.',
             };
       const cond = step === 'debrief' ? s.cond : 'EG';
@@ -368,18 +472,35 @@
             cond: 'EG',
           });
       });
+      const card = CARDS.find((c) => c.id === s.sid);
       return {
         sc,
-        pick,
+        L: Object.assign({}, L, { accept: L.accept(L.money(sc.price)) }),
+        money: { cap: L.money(sc.cap), price: L.money(sc.price) },
+        lang: {
+          en: zh ? 'false' : 'true',
+          zh: zh ? 'true' : 'false',
+          toEn: () => this.go({ lang: 'en' }),
+          toZh: () => this.go({ lang: 'zh' }),
+        },
+        img: {
+          src: '../assets/img/' + IMG[s.sid] + suffix + '.webp',
+          alt: zh ? '四格插图：' + sc.title : card.caseAlt,
+        },
+        cards: CARDS.map((c) => {
+          const z = s.lang === 'zh' && ZH[c.id];
+          return {
+            pick: pick[c.id],
+            img: '../assets/img/' + IMG[c.id] + (z ? '-zh' : '') + '.webp',
+            alt: z ? '插图：' + z.title : c.alt,
+            a: z ? z.title : DATA[c.id].short,
+            b: z ? z.cat : c.b,
+            c: z ? '' : c.c,
+          };
+        }),
         steps,
         stats,
         reveal,
-        is: {
-          supermarket: s.sid === 'supermarket',
-          pharmacy: s.sid === 'pharmacy',
-          telephone: s.sid === 'telephone',
-          rental: s.sid === 'rental',
-        },
         hasMat: sc.mat.length > 0,
         isPick: step === 'pick',
         isCase: step === 'case',

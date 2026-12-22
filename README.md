@@ -21,6 +21,7 @@ Then open <http://localhost:8000/>. Opening `index.html` straight from disk also
 | `index.html` | The project page. All text is in this file. |
 | `try/index.html` | The playable study task. Its layout is the template at the bottom of the file. |
 | `assets/js/try.js` | Scenario text and the logic of the task. |
+| `assets/js/try-zh.js` | The same scenario text in Chinese, as participants read it. Shown when a visitor switches the task to 中文. The matching images are `assets/img/sc-*-zh.webp`. |
 | `assets/js/film.js` | Timing and camera path of the teaser animation. |
 | `assets/js/home.js` | The "Worth a try?" card and the nav highlight. |
 | `assets/js/dc-lite.js` | Small template runtime used by the film and the task. |
@@ -39,12 +40,13 @@ Then open <http://localhost:8000/>. Opening `index.html` straight from disk also
 
 ## After changing a CSS or JS file
 
-Both pages load their CSS and JS with a version tag (`site.css?v=6`). Browsers keep these files for ten minutes, so when you change one, raise the number in `index.html` and `try/index.html` (search for `?v=`). Otherwise a returning visitor can get the new page with the old styles.
+Both pages load their CSS and JS with a version tag (`site.css?v=7`). Browsers keep these files for ten minutes, so when you change one, raise the number in `index.html` and `try/index.html` (search for `?v=`). Otherwise a returning visitor can get the new page with the old styles.
 
 ## Notes on the content
 
 - The task on `/try` uses the four scenarios from the study with the wording from the supplementary materials. The AI recommendation is fixed per scenario, as it was in the study.
 - Numbers shown on the page are the aggregate figures reported in the paper. Per-scenario results are not published and must not be added.
+- The `EN / 中文` switch on `/try` changes the study materials only (case, options, AI advice, guarantee card, and the questions asked). The Chinese text and labels are copied from the study system. The debrief stays in English.
 - Nothing a visitor enters on `/try` is stored or sent anywhere.
 
 ## Fonts

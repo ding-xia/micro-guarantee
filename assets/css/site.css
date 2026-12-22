@@ -226,6 +226,69 @@ button {
   }
 }
 
+/* Author names link to their home pages; quiet until hovered */
+.authors a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #b9c2bc;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.authors a:hover {
+  color: #1c6b57;
+  text-decoration-color: currentColor;
+}
+
+/* Task page header: back link, language switch for the study materials, then the steps */
+.try-lang {
+  flex: 0 0 auto;
+  order: 3;
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid #b9c2bc;
+  border-radius: 999px;
+}
+
+.try-lang button {
+  min-width: 48px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #173f35;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.try-lang button[aria-pressed='true'] {
+  background: #173f35;
+  color: #fbfaf6;
+}
+
+.try-steps {
+  order: 2;
+}
+
+/* On a phone the back link keeps the icon only, and the steps take their own row */
+@media (max-width: 700px) {
+  .try-back .brand-word {
+    display: none;
+  }
+
+  .try-lang {
+    order: 2;
+  }
+
+  .try-steps {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
 /* Section the visitor is currently reading, set by home.js */
 nav a[aria-current='true'] {
   color: #173f35;

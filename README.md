@@ -37,6 +37,10 @@ Then open <http://localhost:8000/>. Opening `index.html` straight from disk also
 - **BibTeX.** In `index.html`, inside the `<pre>` in the `Cite` section. Add the DOI and pages once the proceedings are out.
 - **Social preview image.** `assets/img/og.png` (1200 × 630).
 
+## After changing a CSS or JS file
+
+Both pages load their CSS and JS with a version tag (`site.css?v=5`). Browsers keep these files for ten minutes, so when you change one, raise the number in `index.html` and `try/index.html` (search for `?v=`). Otherwise a returning visitor can get the new page with the old styles.
+
 ## Notes on the content
 
 - The task on `/try` uses the four scenarios from the study with the wording from the supplementary materials. The AI recommendation is fixed per scenario, as it was in the study.

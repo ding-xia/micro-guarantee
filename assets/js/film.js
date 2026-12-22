@@ -70,8 +70,8 @@
     }
     renderVals() {
       const narrow = this.state.narrow;
-      // On a narrow stage the whole strip is too small to read, so it is never the resting frame:
-      // before the first play the poster is the opening close-up, and the film ends on panel 4.
+      // On a narrow stage the whole strip is too small to open with, so before the first play
+      // the poster is the opening close-up. The film still ends on the whole strip and the title.
       const b = narrow && this.state.idle ? 6 : this.state.beat;
       const still = this.state.still;
       const at = {
@@ -119,23 +119,25 @@
               ? 'translate(-23.04%, 0%) scale(1)'
               : 'translate(0%, 0%) scale(1)';
       const tall =
-        b >= 12
-          ? 'translate(-63.54%, 5.15%) scale(0.897)'
-          : b >= 9
-            ? 'translate(-45%, 0%) scale(1)'
-            : b >= 7
-              ? 'translate(-33.958%, 0%) scale(1)'
-              : b >= 5
-                ? 'translate(-7.708%, 0%) scale(1)'
-                : 'translate(0%, 0%) scale(1)';
+        b >= 17
+          ? 'translate(0%, 20%) scale(0.2617)'
+          : b >= 12
+            ? 'translate(-63.54%, 5.15%) scale(0.897)'
+            : b >= 9
+              ? 'translate(-45%, 0%) scale(1)'
+              : b >= 7
+                ? 'translate(-33.958%, 0%) scale(1)'
+                : b >= 5
+                  ? 'translate(-7.708%, 0%) scale(1)'
+                  : 'translate(0%, 0%) scale(1)';
       const cam = narrow ? tall : wide;
       if (narrow && b >= 9 && b < 12) p.t3 = { o: 0, t: p.t3.t };
       const poster = narrow && this.state.idle;
-      const chapter = poster ? 0 : b >= 17 && !narrow ? 5 : b >= 12 ? 4 : b >= 7 ? 3 : b >= 5 ? 2 : 1;
+      const chapter = poster ? 0 : b >= 17 ? 5 : b >= 12 ? 4 : b >= 7 ? 3 : b >= 5 ? 2 : 1;
       const chip = (n, target) => {
         const on = chapter === n;
         return {
-          d: n === 5 && narrow ? 'none' : 'inline-block',
+          d: 'inline-block',
           on: on ? 'true' : 'false',
           bg: on ? '#e3ebe6' : '#fbfaf6',
           fg: '#173f35',
@@ -164,7 +166,7 @@
         dur: still ? '0s' : '0.7s',
         camDur: still ? '0s' : '1.5s',
         end: {
-          o: b >= 17 && !narrow ? 1 : 0,
+          o: b >= 17 ? 1 : 0,
           t: b >= 17 ? 'translateY(0px)' : 'translateY(10px)',
           top: narrow ? '50%' : '70%',
           bottom: narrow ? '20%' : '3%',

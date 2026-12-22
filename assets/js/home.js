@@ -13,13 +13,13 @@
     add: {
       verdict: 'You added it. So did most participants.',
       aside:
-        'They added it when they doubted the advice, and also when they were confident in the action but unsure it would succeed.'
+        'They added it when they doubted the advice, and also when they were confident in the action but unsure it would succeed.',
     },
     pass: {
       verdict: 'You passed. Most participants did not.',
       aside:
-        'Where participants explained declining, the dispute felt too small to protect (a CNY 120 pharmacy charge) or the cap seemed too low.'
-    }
+        'Where participants explained declining, the dispute felt too small to protect (a CNY 120 pharmacy charge) or the cap seemed too low.',
+    },
   };
 
   function choose(choice) {
@@ -30,6 +30,9 @@
     verdict.textContent = copy[choice].verdict;
     aside.textContent = copy[choice].aside;
     reveal.hidden = false;
+    // The result sits right under the buttons; bring it fully into view if it is cut off.
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reveal.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   }
 
   if (add && pass && reveal) {
@@ -39,6 +42,33 @@
     pass.addEventListener('click', function () {
       choose('pass');
     });
+  }
+
+  // Nav on a narrow screen: show an arrow on whichever side has more links to swipe to.
+  const nav = document.getElementById('site-nav');
+  const left = document.getElementById('nav-left');
+  const right = document.getElementById('nav-right');
+
+  if (nav && left && right) {
+    const update = function () {
+      const rest = nav.scrollWidth - nav.clientWidth - nav.scrollLeft;
+      left.hidden = nav.scrollLeft < 8;
+      right.hidden = rest < 8;
+    };
+    const step = function (direction) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      nav.scrollBy({ left: direction * nav.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' });
+    };
+    left.addEventListener('click', function () {
+      step(-1);
+    });
+    right.addEventListener('click', function () {
+      step(1);
+    });
+    nav.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+    update();
   }
 
   // Nav: mark the section that is currently on screen.
@@ -64,7 +94,7 @@
           byId[entry.target.id].setAttribute('aria-current', 'true');
         });
       },
-      { rootMargin: '-35% 0px -60% 0px' }
+      { rootMargin: '-35% 0px -60% 0px' },
     );
     sections.forEach(function (section) {
       spy.observe(section);

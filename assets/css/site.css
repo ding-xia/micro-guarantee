@@ -85,6 +85,68 @@ button {
   border-bottom: 0;
 }
 
+/* Section links. On a narrow screen they scroll sideways; home.js shows an arrow on the
+   side that has more. */
+.nav-wrap {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+}
+
+.nav-wrap nav {
+  scrollbar-width: none;
+}
+
+.nav-wrap nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  color: #173f35;
+  cursor: pointer;
+}
+
+.nav-arrow[hidden] {
+  display: none;
+}
+
+.nav-arrow-right {
+  right: -10px;
+  justify-content: flex-end;
+  padding-right: 4px;
+  background: linear-gradient(to right, rgba(243, 241, 234, 0), #f3f1ea 55%);
+}
+
+.nav-arrow-left {
+  left: -10px;
+  justify-content: flex-start;
+  padding-left: 4px;
+  background: linear-gradient(to left, rgba(243, 241, 234, 0), #f3f1ea 55%);
+}
+
+.nav-arrow-right svg {
+  animation: nav-nudge 1.6s ease-in-out infinite;
+}
+
+@keyframes nav-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
 /* Section the visitor is currently reading, set by home.js */
 nav a[aria-current='true'] {
   color: #173f35;
@@ -105,5 +167,9 @@ nav a[aria-current='true'] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .nav-arrow-right svg {
+    animation: none;
   }
 }

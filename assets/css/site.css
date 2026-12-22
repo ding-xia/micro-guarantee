@@ -64,24 +64,76 @@ button {
 
 /* On a phone the project page's header keeps the icon only, so the section links have room.
    The name is still read out from the link's label. */
-@media (max-width: 660px) {
+@media (max-width: 700px) {
   .brand .brand-word {
     display: none;
   }
+}
+
+.site-header {
+  gap: 20px;
+}
+
+/* Right side of the header: the section links, then the button to the playable task */
+.nav-group {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
 }
 
 #site-nav {
   gap: 22px;
 }
 
+/* The one link that leaves this page, so it is a filled button and stays put when the
+   section links scroll. The link is 44px tall for touch; the pill inside is the visible part. */
+.nav-try {
+  flex: 0 0 auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-try > span {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #173f35;
+  color: #fbfaf6;
+  line-height: 1.35;
+}
+
+.nav-try:hover > span {
+  background: #1c6b57;
+}
+
 .nav-short {
   display: none;
 }
 
-/* Tighter links and a shorter label on a phone, so all five fit on most screens */
-@media (max-width: 660px) {
+/* Tighter links and a shorter label on a phone, so everything fits on most screens */
+@media (max-width: 700px) {
+  .site-header {
+    gap: 14px;
+  }
+
+  .nav-group,
   #site-nav {
     gap: 10px;
+  }
+
+  #site-nav,
+  .nav-try {
+    font-size: 14px;
+  }
+
+  .nav-try > span {
+    padding: 7px 11px;
   }
 
   .nav-long {
@@ -90,6 +142,25 @@ button {
 
   .nav-short {
     display: inline;
+  }
+}
+
+/* Small phones: a little tighter again, so the links still fit without scrolling */
+@media (max-width: 380px) {
+  .site-header {
+    gap: 10px;
+  }
+
+  .nav-group {
+    gap: 8px;
+  }
+
+  #site-nav {
+    gap: 7px;
+  }
+
+  .nav-try > span {
+    padding: 7px 10px;
   }
 }
 

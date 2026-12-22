@@ -70,8 +70,8 @@
     }
     renderVals() {
       const narrow = this.state.narrow;
-      // On a narrow stage the whole strip is too small to open with, so before the first play
-      // the poster is the opening close-up. The film still ends on the whole strip and the title.
+      // On a narrow stage the whole strip is too small to read. Before the first play the poster
+      // is the opening close-up, and the film ends on the offer (renter and chat) above the title.
       const b = narrow && this.state.idle ? 6 : this.state.beat;
       const still = this.state.still;
       const at = {
@@ -120,7 +120,7 @@
               : 'translate(0%, 0%) scale(1)';
       const tall =
         b >= 17
-          ? 'translate(0%, 20%) scale(0.2617)'
+          ? 'translate(-24.28%, -2%) scale(0.72)'
           : b >= 12
             ? 'translate(-63.54%, 5.15%) scale(0.897)'
             : b >= 9
@@ -131,7 +131,9 @@
                   ? 'translate(-7.708%, 0%) scale(1)'
                   : 'translate(0%, 0%) scale(1)';
       const cam = narrow ? tall : wide;
-      if (narrow && b >= 9 && b < 12) p.t3 = { o: 0, t: p.t3.t };
+      if (narrow && ((b >= 9 && b < 12) || b >= 17)) p.t3 = { o: 0, t: p.t3.t };
+      // The end frame on a narrow stage shows one scene, so the dividers between scenes go.
+      if (narrow && b >= 17) p.l2 = p.l3 = { o: 0, t: p.l2.t };
       const poster = narrow && this.state.idle;
       const chapter = poster ? 0 : b >= 17 ? 5 : b >= 12 ? 4 : b >= 7 ? 3 : b >= 5 ? 2 : 1;
       const chip = (n, target) => {
@@ -163,13 +165,14 @@
         ww: narrow ? '382.17%' : '171.97%',
         chipPad: narrow ? '0px' : '16px',
         longDisplay: narrow ? 'none' : 'inline',
+        lastChip: narrow ? 'End' : 'All',
         dur: still ? '0s' : '0.7s',
         camDur: still ? '0s' : '1.5s',
         end: {
           o: b >= 17 ? 1 : 0,
           t: b >= 17 ? 'translateY(0px)' : 'translateY(10px)',
-          top: narrow ? '50%' : '70%',
-          bottom: narrow ? '20%' : '3%',
+          top: '70%',
+          bottom: narrow ? '5%' : '3%',
           fs1: narrow ? '7.4cqw' : 'clamp(16px, 3.5cqw, 52px)',
           fs2: narrow ? '3.9cqw' : 'clamp(11px, 1.5cqw, 22px)',
         },

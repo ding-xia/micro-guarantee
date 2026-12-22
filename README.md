@@ -39,7 +39,7 @@ Then open <http://localhost:8000/>. Opening `index.html` straight from disk also
 
 ## After changing a CSS or JS file
 
-Both pages load their CSS and JS with a version tag (`site.css?v=5`). Browsers keep these files for ten minutes, so when you change one, raise the number in `index.html` and `try/index.html` (search for `?v=`). Otherwise a returning visitor can get the new page with the old styles.
+Both pages load their CSS and JS with a version tag (`site.css?v=6`). Browsers keep these files for ten minutes, so when you change one, raise the number in `index.html` and `try/index.html` (search for `?v=`). Otherwise a returning visitor can get the new page with the old styles.
 
 ## Notes on the content
 
